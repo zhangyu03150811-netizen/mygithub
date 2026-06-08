@@ -1,0 +1,4 @@
+com/auth/Application.class
+com/auth/controller/AuthController.class
+com/auth/config/AutoConfig.class
+com/auth/common/IPConvert.class

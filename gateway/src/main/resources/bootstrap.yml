@@ -1,0 +1,116 @@
+server:
+  port: 8890
+spring:
+  profiles:
+    active: develop
+  application:
+    name: gateway-sms
+#  redis:
+#    database: 0
+#    host: 10.20.4.100
+#    password: chilepay
+#    jedis:
+#      pool:
+#        max-active: 20
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+#        server-addr: 10.10.1.24:8848
+        group: APPLICATION
+        enabled: true
+#        namespace: AF
+        namespace: country-sms
+      config:
+        refresh-enabled: true
+        server-addr: 127.0.0.1:8848
+#        server-addr: 10.10.1.24:8848
+        group: APPLICATION
+        enabled: true
+#        namespace: AF
+        namespace: country-sms
+        file-extension: yaml
+
+    gateway:
+#      httpclient:
+#        # 连接超时时间（单位：毫秒）
+#        connect-timeout: 40000
+#        response-timeout: 50000
+# 跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+            allowed-methods:
+              - GET
+              - POST
+              - DELETE
+              - PUT
+              - OPTION
+      routes:
+        - id: smsRobot
+          uri: https://127.0.0.1
+          predicates:
+            - Path=/smsRobot/**
+          filters:
+        - id: websocket_route
+          uri: ws://127.0.0.1
+          predicates:
+            - Path=/ws/**     # 客户端访问 ws://gateway/ws/xxx
+#      routes:
+#        - id: api
+##          uri: lb://api
+#          uri: https://rgw.8798-f464fa20.eu-de.ri1.apiconnect.appdomain.cloud
+##          uri: http://10.20.8.22:8768
+#          predicates:
+#            - Path=/easypaisa/**
+#          filters:
+#            - StripPrefix=1
+##            - LogForwardedUrl
+#        - id: apiTest
+##          uri: https://chile.ultracreditosmx.com
+##          uri: https://demo.stpmex.com:7024
+#          uri: http://127.0.0.1:9090
+#          predicates:
+##            - Method=POST
+#            - Path=/document/**
+#          filters:
+#            - StripPrefix=1
+##            - RewritePath=/paymentTest/(?<segment>.*), /speiws/rest/$\{segment}  # 重写路径
+#        - id: payout
+#          uri: https://pay.cloudglobalpay.com
+#          predicates:
+#            - Path=/callback_payin/**
+#          filters:
+##            - StripPrefix=1
+##            - RewritePath=/callback_payin/(?<segment>.*), /$\{segment}/payment/payOutCallBackNotify/stp  # 重写路径
+#            - RewritePath=/callback_payin, /gateway/mx/trade/payment/payOutCallBackNotify/stp  # 重写路径
+#        - id: api
+#          uri: https://web.mascedi.com
+#          predicates:
+#            - Path=/api/**
+#          filters:
+#            - StripPrefix=1
+#openaddress:
+#  platform:
+#    "ios": "10.20.7.22"
+#    "android": "10.20.8.22"
+
+#afrouter:
+#  routerUrl:
+##    "TZ": "web.allwfinancing.com"
+##    "PE": "web.allwfinancing.com"
+##    "EC": "web.allwfinancing.com"
+
+#countryrouter:
+#  routerUrl:
+#    "CL": "web.allwfinancing.com"
+
+#load-balanced-service:
+#  ribbon:
+#    listOfServers:
+
+
+

@@ -1,0 +1,23 @@
+import com.api.controller.vo.OrderRequest
+
+global com.api.controller.vo.MulAppResult mulAppResult
+
+rule "rule1"
+salience 2
+when
+    $orderRequest: OrderRequest(num == 2)
+then
+    mulAppResult.setRuleId(1);
+    mulAppResult.setViewFLag(true);
+end
+
+rule "rule2"
+salience 1
+when
+    $orderRequest: OrderRequest(num == 3)
+then
+    mulAppResult.setRuleId(2);
+    mulAppResult.setViewFLag(false);
+    $orderRequest.setNum(2);
+    update($orderRequest);
+end

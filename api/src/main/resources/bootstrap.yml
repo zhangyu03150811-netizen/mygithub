@@ -1,0 +1,77 @@
+server:
+  port: 9091
+#  ssl:
+#    key-store: /Users/zhangyu/Documents/证书测试/server-keystore.jks
+#    key-store-password: 123456
+#    key-store-type: JKS
+#    trust-store: /Users/zhangyu/Documents/证书测试/server-truststore.jks
+#    trust-store-password: 123456
+#    trust-store-type: JKS
+#    client-auth: need
+
+spring:
+  profiles:
+    active: develop
+  application:
+    name: api
+
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        group: APPLICATION
+        enabled: false
+        namespace: great_saas
+
+knife4j:
+  enable: true       # 启用 Knife4j UI
+  production: false  # 开发模式，生产环境可以设置为 true 来禁用调试
+  setting:
+    enable-swagger-models: false
+    enable-host: true
+    enable-host-text: http://8.130.14.71/api/app/
+#  group-name: "API分组"  # 自定义接口分组
+#  title: "项目API文档"   # 文档标题
+#  description: "Knife4j 集成 Springdoc-OpenAPI 示例"
+#  contact:
+#    name: "开发团队"
+#    url: "https://example.com"
+#    email: "contact@example.com"
+#knife4j:
+#  enable: true
+#  openapi:
+#    title: Knife4j官方文档
+#    description: "`我是测试`,**你知道吗**
+#    # aaa"
+#    email: xiaoymin@foxmail.com
+#    concat: 八一菜刀
+#    url: https://docs.xiaominfo.com
+#    version: v4.0
+#    license: Apache 2.0
+#    license-url: https://stackoverflow.com/
+#    terms-of-service-url: https://stackoverflow.com/
+#    group:
+#      test1:
+#        group-name: 分组名称
+#        api-rule: package
+#        api-rule-resources:
+#          - com.api.controller
+#  contact:
+#    name: "开发团队"
+#    url: "https://example.com"
+#    email: "contact@example.com"
+
+springdoc:
+#  paths-to-exclude:
+#    - /swagger-ui/**
+#    - /v3/api-docs/**
+#    - /open-api-web-mvc-resource/**
+#  packages-to-scan: com.api.controller
+#  model-and-view-allowed: false
+  swagger-ui:
+    path: /swagger-ui.html  # 自定义 Swagger UI 路径
+  api-docs:
+#    defaultProducesMediaType: "application/problem+json"
+    enabled: true
+    path: /v3/api-docs  # 自定义 API 文档路径
+

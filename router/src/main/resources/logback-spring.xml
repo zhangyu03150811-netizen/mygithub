@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" debug="false" scanPeriod="30 seconds">
+
+	<springProperty scope="context" name="logLevel" source="log.level" />
+	<springProperty scope="context" name="logPath" source="log.path" />
+
+	<contextName>cash-loan-app</contextName>
+	<property name="log.path" value="/Users/zhangyu/data/logs/api" />
+	<property name="log.level" value="info" />
+
+	<conversionRule conversionWord="ip" converterClass="com.api.common.IPConvert" />
+
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder charset="UTF-8">
+			<pattern>[%date{ISO8601}][%level][%ip][%contextName][%X{X-B3-TraceId:-}-%X{X-B3-ParentSpanId:-}:%X{X-B3-SpanId:-}][%thread][%file:%line][%logger{100}.%method] - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<appender name="loan-open-rest-test"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${log.path}/loan-open-rest.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${log.path}/loan-open-rest.%d{yyyy-MM-dd}.log.gz
+			</fileNamePattern>
+			<maxHistory>180</maxHistory>
+		</rollingPolicy>
+		<encoder charset="UTF-8">
+			<pattern>
+				[%date{ISO8601}][%level][%ip][%contextName][%X{X-B3-TraceId:-}-%X{X-B3-ParentSpanId:-}:%X{X-B3-SpanId:-}][%thread][%file:%line][%logger{100}.%method] - %msg%n
+			</pattern>
+		</encoder>
+	</appender>
+
+	<!-- ERROR 级别日志独立输出-->
+	<appender name="loan-open-rest-error" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>ERROR</level>
+			<onMatch>ACCEPT</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+		<file>${log.path}/loan-open-rest-error.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${log.path}/loan-open-rest-error.%d{yyyy-MM-dd}.log.gz</fileNamePattern>
+			<maxHistory>180</maxHistory>
+		</rollingPolicy>
+		<encoder charset="UTF-8">
+			<pattern>[%date{ISO8601}][%level][%ip][%contextName][%X{X-B3-TraceId:-}-%X{X-B3-ParentSpanId:-}:%X{X-B3-SpanId:-}][%thread][%file:%line][%logger{100}.%method] - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!--	<logger name="com.weilu.loan.dao.mapper" level="DEBUG" />-->
+
+	<root level="${log.level}">
+		<appender-ref ref="STDOUT" />
+		<appender-ref ref="loan-open-rest-test" />
+		<appender-ref ref="loan-open-rest-error" />
+	</root>
+
+</configuration>
+
